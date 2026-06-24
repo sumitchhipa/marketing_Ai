@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Marketing AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1> Marketing AI Dashboard</h1>
+
+    <div class="button-container">
+
+        <a href="/run-analysis">
+
+            <button class="run-btn">
+
+                ▶ Run Analysis
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Campaigns</h3>
+            <p>{{ total_campaigns }}</p>
+        </div>
+
+        <div class="card healthy">
+            <h3>Healthy Campaigns</h3>
+            <p>{{ healthy_campaigns }}</p>
+        </div>
+
+        <div class="card critical">
+            <h3>Critical Campaigns</h3>
+            <p>{{ critical_campaigns }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Actions Executed</h3>
+            <p>{{ total_actions }}</p>
+        </div>
+
+    </div>
+
+    <h2>Campaign Performance</h2>
+
+    <table>
+
+        <tr>
+            <th>Campaign</th>
+            <th>Platform</th>
+            <th>Spend</th>
+            <th>CTR</th>
+            <th>Conversions</th>
+            <th>ROAS</th>
+            <th>Status</th>
+        </tr>
+
+        {% for campaign in campaigns %}
+
+        <tr>
+
+            <td>{{ campaign[0] }}</td>
+
+            <td>{{ campaign[1] }}</td>
+
+            <td>${{ campaign[2] }}</td>
+
+            <td>{{ campaign[3] }}%</td>
+
+            <td>{{ campaign[4] }}</td>
+
+            <td>
+
+                {% if campaign[5] < 1 %}
+                    <span class="bad">{{ campaign[5] }}</span>
+                {% else %}
+                    <span class="good">{{ campaign[5] }}</span>
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if campaign[5] < 1 %}
+                    <span class="status-bad">
+                        Critical
+                    </span>
+                {% else %}
+                    <span class="status-good">
+                        Healthy
+                    </span>
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <h2>Recent Actions</h2>
+
+    <table>
+
+        <tr>
+            <th>Campaign</th>
+            <th>Action</th>
+            <th>Status</th>
+            <th>Time</th>
+        </tr>
+
+        {% for action in recent_actions %}
+
+        <tr>
+
+            <td>{{ action[0] }}</td>
+
+            <td>{{ action[1] }}</td>
+
+            <td>{{ action[2] }}</td>
+
+            <td>{{ action[3] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,37 @@
+```gitignore
+# Environment
+.env
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database
+*.db
+*.sqlite3
+data/*.db
+
+# Reports
+reports/*.txt
+reports/*.log
+reports/system.log
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+```
